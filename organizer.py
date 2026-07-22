@@ -1,12 +1,22 @@
+import argparse
 from pathlib import Path
 import shutil
 
 from config import FILE_CATEGORIES
 from utils import create_folder
 
-folder = input("Enter folder path: ").strip('"')
+parser = argparse.ArgumentParser(
+    description="Smart File Organizer"
+)
 
-path = Path(folder)
+parser.add_argument(
+    "folder",
+    help="Path to the folder to organize"
+)
+
+args = parser.parse_args()
+
+path = Path(args.folder)
 
 if not path.exists():
     print("Folder does not exist!")
@@ -29,7 +39,7 @@ for file in path.iterdir():
 
             shutil.move(str(file), destination / file.name)
 
-            print(f"Moved {file.name} -> {category}")
+            print(f"✓ Moved {file.name} -> {category}")
 
             moved = True
 
@@ -43,4 +53,4 @@ for file in path.iterdir():
 
         shutil.move(str(file), destination / file.name)
 
-        print(f"Moved {file.name} -> Others")
+        print(f"✓ Moved {file.name} -> Others")
